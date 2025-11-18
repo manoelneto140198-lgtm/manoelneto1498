@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Cultural Comunitária - MVP</title>
+    <style>
+        /* CSS BÁSICO para o MVP */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        header { background-color: #3f51b5; color: white; padding: 15px; text-align: center; }
+        .container { max-width: 900px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .filtro { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .evento { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 6px; }
+        .evento h3 { color: #3f51b5; margin-top: 0; }
+        .evento p { margin: 5px 0; font-size: 0.9em; }
+        .tag { display: inline-block; background-color: #ff9800; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Agenda Cultural Comunitária - Maceió</h1>
+    <p>Conectando ONGs e a Sociedade de forma ágil</p>
+</header>
+
+<div class="container">
+    <div class="filtro">
+        <label for="tipoFiltro">Filtrar por Tipo:</label>
+        <select id="tipoFiltro" onchange="filtrarEventos()">
+            <option value="Todos">Todos</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Ambiental">Ambiental</option>
+            <option value="Capacitação">Capacitação</option>
+        </select>
+    </div>
+
+    <div id="listaEventos">
+        </div>
+</div>
+
+<script>
+    // Dados de exemplo (simulando um banco de dados)
+    const eventos = [
+        {
+            titulo: "Oficina de Arte com Reciclados",
+            ong: "Recicla Maceió",
+            tipo: "Ambiental",
+            data: "25/11/2025",
+            local: "Centro Comunitário Ponta Verde"
+        },
+        {
+            titulo: "Roda de Capoeira e Cultura Local",
+            ong: "Raízes Alagoanas",
+            tipo: "Cultural",
+            data: "01/12/2025",
+            local: "Praça do Jacintinho"
+        },
+        {
+            titulo: "Curso Rápido de Marketing Digital para ONGs",
+            ong: "Conecta Social",
+            tipo: "Capacitação",
+            data: "05/12/2025",
+            local: "Online via Plataforma"
+        },
+        {
+            titulo: "Exposição Fotográfica 'O Olhar de Maceió'",
+            ong: "Lente Comunitária",
+            tipo: "Cultural",
+            data: "10/12/2025",
+            local: "Galeria de Artes do Centro"
+        }
+    ];
+
+    function renderizarEventos(lista) {
+        const listaDiv = document.getElementById('listaEventos');
+        listaDiv.innerHTML = ''; // Limpa a lista existente
+
+        if (lista.length === 0) {
+            listaDiv.innerHTML = '<p>Nenhum evento encontrado para o filtro selecionado.</p>';
+            return;
+        }
+
+        lista.forEach(evento => {
+            const div = document.createElement('div');
+            div.className = 'evento';
+            div.innerHTML = `
+                <span class="tag">${evento.tipo}</span>
+                <h3>${evento.titulo}</h3>
+                <p><strong>ONG:</strong> ${evento.ong}</p>
+                <p><strong>Data:</strong> ${evento.data}</p>
+                <p><strong>Local:</strong> ${evento.local}</p>
+            `;
+            listaDiv.appendChild(div);
+        });
+    }
+
+    function filtrarEventos() {
+        const filtro = document.getElementById('tipoFiltro').value;
+        let eventosFiltrados = eventos;
+
+        if (filtro !== 'Todos') {
+            eventosFiltrados = eventos.filter(evento => evento.tipo === filtro);
+        }
+
+        renderizarEventos(eventosFiltrados);
+    }
+
+    // Inicializa a lista de eventos ao carregar a página
+    window.onload = () => {
+        renderizarEventos(eventos);
+    };
+</script>
+
+</body>
+</html>
